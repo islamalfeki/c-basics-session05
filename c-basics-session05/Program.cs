@@ -8,10 +8,21 @@
             // Add a private string password = "secret"; field to a Book class. Try to print it from Main 
             //(outside the class). What happens, and why?
 
-            Book book = new Book();
-            Console.WriteLine(book.password);   
+            //Book book = new Book();
+            //Console.WriteLine(book.password);   
             // cannot access password because it is only accessible inside the class - it has private access modifier
             #endregion
-    }
+
+            #region Question02
+            // Add an internal int copiesInStock = 5; field to Book. Print it from Main. Does it compile? 
+            // Why ?
+
+            Book book = new Book();
+            Console.WriteLine(book.copiesInStock);
+
+            // it compiles because internal mean that it is accessible within the same project .
+
+            #endregion
+        }
     }
 }
