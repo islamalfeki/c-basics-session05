@@ -17,10 +17,19 @@
             // Add an internal int copiesInStock = 5; field to Book. Print it from Main. Does it compile? 
             // Why ?
 
-            Book book = new Book();
-            Console.WriteLine(book.copiesInStock);
+            //Book book = new Book();
+            //Console.WriteLine(book.copiesInStock);
 
             // it compiles because internal mean that it is accessible within the same project .
+
+            #endregion
+
+            #region Question03
+            // Add a public string Title; field to Book. Set it and print it from Main.
+
+            Book book = new Book();
+            book.title = "Clean Code";
+            Console.WriteLine(book.title);
 
             #endregion
         }
