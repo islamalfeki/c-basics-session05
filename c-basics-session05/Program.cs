@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿using Microsoft.VisualBasic;
+using System.Drawing;
 
 namespace c_basics_session05
 {
@@ -77,9 +78,22 @@ namespace c_basics_session05
             // Given string genreText = "Science";, convert it into a Genre value using Enum.Parse() and 
             // print the result.
 
-            string genreText = "Science";
-            Genre genre = Enum.Parse<Genre>(genreText);
-            Console.WriteLine(genre);
+            //string genreText = "Science";
+            //Genre genre = Enum.Parse<Genre>(genreText);
+            //Console.WriteLine(genre);
+
+            #endregion
+
+            #region Question09
+            // Given string genreText = "Mystery"; (not a valid Genre value), use Enum.TryParse() to 
+            //attempt the conversion.Print "Unknown genre" if it fails.
+
+            string genreText = "Mystery";
+            
+            if (Enum.TryParse<Genre>(genreText , out Genre genre))
+                Console.WriteLine(genre);
+            else
+                Console.WriteLine("Unknown genre");
 
             #endregion
         }
