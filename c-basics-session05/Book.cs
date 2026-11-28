@@ -11,5 +11,6 @@ namespace c_basics_session05
         internal int copiesInStock = 5;
 
         public string title;
+        public Genre genre;
     }
 }
