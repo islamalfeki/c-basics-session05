@@ -88,12 +88,160 @@ namespace c_basics_session05
             // Given string genreText = "Mystery"; (not a valid Genre value), use Enum.TryParse() to 
             //attempt the conversion.Print "Unknown genre" if it fails.
 
-            string genreText = "Mystery";
-            
-            if (Enum.TryParse<Genre>(genreText , out Genre genre))
-                Console.WriteLine(genre);
-            else
-                Console.WriteLine("Unknown genre");
+            //string genreText = "Mystery";
+
+            //if (Enum.TryParse<Genre>(genreText , out Genre genre))
+            //    Console.WriteLine(genre);
+            //else
+            //    Console.WriteLine("Unknown genre");
+
+            #endregion
+
+            #region Task : Gym Management System
+
+            Member member = new Member();
+
+            // Id 
+            int id;
+            bool isParsed;
+            do
+            {
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.Write("Enter Id: ");
+                Console.ResetColor();
+
+                isParsed = int.TryParse(Console.ReadLine(), out id);
+            } while (!isParsed ||  !(id > 0));
+
+            member.id = id;
+            Console.WriteLine("----------------------------------------------------------");
+
+            // Name 
+            string? name;
+
+            do
+            {
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.Write("Enter Name: ");
+                Console.ResetColor();
+
+                name = Console.ReadLine();
+                
+                if(name == null || name.IsWhiteSpace() )
+                    Console.WriteLine("Invalid Name");
+
+            } while (name == null || name.IsWhiteSpace());
+
+            member.name = name;
+            Console.WriteLine("----------------------------------------------------------");
+
+
+            // Age 
+            int age;
+            do
+            {
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.Write("Enter Age: ");
+                Console.ResetColor();
+
+                isParsed = int.TryParse(Console.ReadLine(), out age);
+                if(!isParsed || age < 16 || age > 50)
+                    Console.WriteLine("Age must be between 16 and 50");
+            } while (!isParsed || age < 16 || age > 50);
+
+            member.age= age;
+            Console.WriteLine("----------------------------------------------------------");
+
+            // Gender
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Choose Gender: ");
+            Console.ResetColor();
+            Console.WriteLine("1. Male\n2. Female");
+
+            Gender gender;
+            do
+            {
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.Write("Choice: ");
+                Console.ResetColor();
+                isParsed = Enum.TryParse<Gender>(Console.ReadLine(), out gender);
+                if(!isParsed || !Enum.IsDefined<Gender>(gender))
+                    Console.WriteLine("Please Enter 1 for Male or 2 for Female");
+
+            } while (!isParsed || !Enum.IsDefined<Gender>(gender));
+
+            member.gender = gender;
+            Console.WriteLine("----------------------------------------------------------");
+
+
+            // Membership Type
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Choose Membership Type: ");
+            Console.ResetColor();
+            Console.WriteLine("1. Standard\n2. Premium");
+
+            MembershipType membershipType;
+            do
+            {
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.Write("Choice: ");
+                Console.ResetColor();
+                isParsed = Enum.TryParse<MembershipType>(Console.ReadLine(), out membershipType);
+                if (!isParsed || !Enum.IsDefined<MembershipType>(membershipType))
+                    Console.WriteLine("Please Enter 1 for Standard or 2 for Premium");
+
+            } while (!isParsed || !Enum.IsDefined<MembershipType>(membershipType));
+
+            member.type = membershipType;
+
+            // Membership Price
+            if (member.type == MembershipType.Standard)
+                member.membershipPrice = 500;
+            else member.membershipPrice = 700;
+            Console.WriteLine("----------------------------------------------------------");
+
+            // Displaying Data
+            Console.ForegroundColor= ConsoleColor.Green;
+            Console.WriteLine("========== Member Data ==========");
+            Console.ResetColor();
+
+            // Id
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"Id: ");
+            Console.ResetColor();
+            Console.WriteLine(member.id);
+
+            // Name
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"Name: ");
+            Console.ResetColor();
+            Console.WriteLine(member.name);
+
+            // Age 
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"Age: ");
+            Console.ResetColor();
+            Console.WriteLine(member.age);
+
+            // Gender
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"Gender: ");
+            Console.ResetColor();
+            Console.WriteLine(member.gender);
+
+            // Membership Type
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"Membership: ");
+            Console.ResetColor();
+            Console.WriteLine(member.type);
+
+            // Membership Price
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"Membership Price: ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write(member.membershipPrice);
+            Console.ResetColor();
 
             #endregion
         }
